@@ -4,14 +4,14 @@ This guide ensures that all four members of **Group G025** have verified git com
 
 ---
 
-## 1. Member Responsibility Mapping
+## 1. Stage-wise Member Ownership
 
-| Member | Enrolment | Role & Assigned Modules |
-|---|---|---|
-| **Shashank Solaiappan** | `S24CSEU2692` | Data Quality Checks & Findings Engine (`src/bus_delay/data_checks.py`, `src/bus_delay/write_findings.py`, `src/bus_delay/config.py`, `params.yaml`) |
-| **Pranjal Raj** | `S24CSEU2546` | Data Versioning (DVC) & Cleaning Pipeline (`.dvc/`, `src/bus_delay/cleaning.py`) |
-| **Yudhishthir Garg** | `S24CSEU2560` | Model Engineering & MLflow Tracking (`src/bus_delay/features.py`, `src/bus_delay/train.py`, `mlflow.db`) |
-| **Brajraj Mahajan** | `S24CSEU2543` | Quality Assurance, Testing & Deployment (`tests/`, `k8s/`, `Dockerfile`, `docs/`) |
+| Stage | Member | Enrolment | Assigned Components & Deliverables |
+|---|---|---|---|
+| **Stage 1** | **Shashank Solaiappan** | `S24CSEU2692` | Repository architecture, DVC data setup, 7 data quality checks (`data_checks.py`), `write_findings.py`, `params.yaml`, `reports/findings.yaml` |
+| **Stage 2** | **Brajraj Mahajan** | `S24CSEU2543` | Cleaning pipeline (`cleaning.py`), Sklearn feature pipeline (`features.py`), MLflow candidate model tracking (`train.py`), model registry `@champion` in `mlflow.db`, `models/model.joblib`, `tests/test_cleaning.py`, `tests/test_training.py` |
+| **Stage 3** | **Pranjal Raj** | `S24CSEU2546` | FastAPI service (`app/main.py`), stdout JSON logging (`logging_utils.py`), `Dockerfile`, GitHub Actions (`.github/workflows/ci.yml`), Kubernetes Deployment & Service (`k8s/`), `tests/test_api.py`, `tests/test_k8s_files.py` |
+| **Stage 4** | **Yudhishthir Garg** | `S24CSEU2560` | Population Stability Index (PSI) drift monitoring (`monitoring.py`), group-wise MAE, model retraining (v2), promotion decision rule, holdout batch inference (`predict_holdout.py`), self-check verification (`selfcheck.py`) |
 
 ---
 

@@ -16,7 +16,7 @@ The complete production lifecycle is built modularly:
 - **Containerization & Orchestration**: Reproducible Docker images and Kubernetes manifests with probes.
 - **Continuous Monitoring & Retraining**: Population Stability Index (PSI) drift monitoring, subgroup MAE analysis, automated v1/v2 promotion evaluation, and holdout batch prediction.
 
-## 2. Team Members & Module Responsibilities
+## 2. Team Members & Stage-wise Responsibilities
 
 - **Course**: SCSE3040 MLOps Mini Project
 - **Group ID**: G025
@@ -24,12 +24,12 @@ The complete production lifecycle is built modularly:
 - **Faculty**: Amit Soni
 - **Batch**: 68
 
-| Enrolment Number | Name | Primary Role & Contributions | Owned Modules / Components |
-|---|---|---|---|
-| **S24CSEU2692** | **Shashank Solaiappan** | **Data Engineering, Quality Audits & Pipeline Architecture** | • `src/bus_delay/data_checks.py` (7 Data Issues Auditing)<br>• `src/bus_delay/write_findings.py` (Findings Automation Engine)<br>• `src/bus_delay/config.py` & `params.yaml`<br>• `reports/findings.yaml` (Data Issues Section) |
-| **S24CSEU2546** | **Pranjal Raj** | **Data Version Control (DVC) & Cleaning Pipeline** | • DVC setup & local remote caching (`.dvc/`, `*.dvc`)<br>• `src/bus_delay/cleaning.py` (Data sanitization pipeline)<br>• `data/processed/train_clean.csv` generation |
-| **S24CSEU2560** | **Yudhishthir Garg** | **Model Engineering, Feature Pipeline & MLflow Registry** | • `src/bus_delay/features.py` (Sklearn ColumnTransformer Pipeline)<br>• `src/bus_delay/train.py` (Candidate model training & evaluation)<br>• MLflow experiment tracking & `@champion` registration (`mlflow.db`) |
-| **S24CSEU2543** | **Brajraj Mahajan** | **Quality Assurance, Unit Testing & Stage Documentation** | • `tests/test_data_checks.py` (In-memory verification tests)<br>• `docs/stage_1_summary.md` & `docs/stage_1_evidence.txt`<br>• `PROJECT_PROGRESS.md` & requirements specification |
+| Stage | Enrolment Number | Name | Stage Role & Key Contributions | Owned Modules / Deliverables |
+|---|---|---|---|---|
+| **Stage 1** | **S24CSEU2692** | **Shashank Solaiappan** | **Repository, DVC & Data Analysis** | • `src/bus_delay/data_checks.py` (7 Data Issues Auditing)<br>• `src/bus_delay/write_findings.py` (Findings Automation Engine)<br>• `src/bus_delay/config.py` & `params.yaml`<br>• `reports/findings.yaml` (Data Issues Section) |
+| **Stage 2** | **S24CSEU2543** | **Brajraj Mahajan** | **Data Cleaning, Model Training & MLflow** | • `src/bus_delay/cleaning.py` (Data sanitization pipeline)<br>• `src/bus_delay/features.py` (ColumnTransformer feature pipeline)<br>• `src/bus_delay/train.py` (3+ MLflow candidate models)<br>• Model Registry & `@champion` alias in `mlflow.db`<br>• `models/model.joblib` & `tests/test_cleaning.py`, `tests/test_training.py` |
+| **Stage 3** | **S24CSEU2546** | **Pranjal Raj** | **FastAPI, Docker, CI/CD & Kubernetes** | • `app/main.py` (FastAPI with Pydantic validation rules)<br>• `src/bus_delay/logging_utils.py` (Structured JSON stdout logging)<br>• `Dockerfile` & `.dockerignore` (`mp094-api:1.0`)<br>• `.github/workflows/ci.yml` (GitHub Actions CI)<br>• `k8s/deployment.yaml` & `k8s/service.yaml` (Probes & port routing)<br>• `tests/test_api.py` & `tests/test_k8s_files.py` |
+| **Stage 4** | **S24CSEU2560** | **Yudhishthir Garg** | **Monitoring, Retraining & Holdout Inference** | • `src/bus_delay/monitoring.py` (PSI drift & depot-wise MAE)<br>• Retraining pipeline for v2 & promotion decision rule evaluation<br>• `src/bus_delay/predict_holdout.py` (`holdout_predictions.csv`)<br>• `src/bus_delay/selfcheck.py` (Automated 12-rubric self-check)<br>• `reports/psi.csv`, `reports/mae_by_group.csv`, `FINAL_VIVA_NOTES.md` |
 
 ## 3. Repository Layout
 

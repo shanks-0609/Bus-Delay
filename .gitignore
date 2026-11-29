@@ -13,6 +13,13 @@ env/
 build/
 dist/
 
+# Prompt and assignment instructions
+00_MASTER_PROMPT.md
+STAGE_*_PROMPT.md
+PROBLEM.md
+STUDENT_HANDBOOK.md
+GROUP.md
+
 # Data
 data/raw/train.csv
 data/raw/later.csv

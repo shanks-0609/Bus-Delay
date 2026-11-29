@@ -1,0 +1,68 @@
+raw_data:
+  train_path: "data/raw/train.csv"
+  later_path: "data/raw/later.csv"
+  holdout_path: "data/raw/holdout_features.csv"
+
+processed_data:
+  train_clean_path: "data/processed/train_clean.csv"
+
+seed: 42
+data_sha256: "ee525da2766543884562f343f5dd105c4e2665fc24399e1a249da2e6f39fc8db"
+
+target: "delay_min"
+
+features:
+  numeric:
+    - "route_km"
+    - "stops"
+    - "passengers"
+    - "hour"
+    - "temp_c"
+    - "driver_exp_yr"
+  categorical:
+    - "weather"
+    - "depot_zone"
+  all:
+    - "route_km"
+    - "stops"
+    - "passengers"
+    - "hour"
+    - "temp_c"
+    - "driver_exp_yr"
+    - "weather"
+    - "depot_zone"
+
+cleaning:
+  unit_mixup:
+    column: "route_km"
+    group_value: "East"
+    factor: 1000
+  sentinel:
+    column: "passengers"
+    value: -999
+  stuck_sensor:
+    column: "stops"
+    start_date: "2026-03-14"
+    end_date: "2026-04-05"
+
+tracking:
+  experiment_name: "mp094-bus-delay"
+  registered_model_name: "mp094-bus-delay-model"
+  tracking_uri: "sqlite:///mlflow.db"
+  alias: "champion"
+
+model_candidates:
+  ridge:
+    alpha: 1.0
+  random_forest:
+    n_estimators: 100
+    max_depth: 8
+    random_state: 42
+  gradient_boosting:
+    n_estimators: 100
+    learning_rate: 0.1
+    max_depth: 4
+    random_state: 42
+
+export:
+  model_path: "models/model.joblib"

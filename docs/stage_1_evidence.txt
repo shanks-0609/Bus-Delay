@@ -1,0 +1,52 @@
+======================================================================
+STAGE 1: DATA CHECKS EVIDENCE REPORT - GROUP G025 / MP094
+======================================================================
+
+1. LEAKING COLUMN AUDIT:
+  Columns in train.csv but missing from holdout_features.csv: delay_logged_by_conductor, delay_min
+  Correlation between delay_logged_by_conductor and delay_min: 0.9988
+  Mean absolute difference between delay_logged_by_conductor and delay_min: 0.2456 min
+  Conclusion: delay_logged_by_conductor is recorded post-trip by conductors and directly leaks the target.
+  findings.yaml: present: true, column: delay_logged_by_conductor
+
+2. UNIT MIXUP AUDIT:
+  route_km distribution per depot_zone:
+  depot_zone    count     min          mean        median       max
+  East            460  3000.0  15779.130435       15850.0   27900.0
+  North           225     3.6     15.632000          15.6      28.0
+  South           343     3.0     15.024490          14.7      28.0
+  Conclusion: East depot recorded route_km in meters instead of kilometers.
+  findings.yaml: present: true, column: route_km, group_value: East, factor: 1000
+
+3. SENTINEL VALUE AUDIT:
+  passengers column contains value -999 exactly 32 times.
+  All other passenger values are positive integers between 1 and 70.
+  Conclusion: -999 is an impossible sentinel code used in place of missing values.
+  findings.yaml: present: true, column: passengers, value: -999, count: 32
+
+4. DUPLICATE ROWS AUDIT:
+  train.duplicated().sum() = 28 extra rows.
+  Total records: 1028; Unique records: 1000.
+  Conclusion: Duplicate rows are present and must be pruned.
+  findings.yaml: present: true, count: 28
+
+5. STUCK SENSOR AUDIT:
+  Sorting by date shows the stops sensor reported the exact same reading (8) for 144 consecutive rows.
+  First date: 2026-03-14
+  Last date: 2026-04-05
+  Conclusion: Sensor malfunction caused constant reporting during this 3-week window.
+  findings.yaml: present: true, column: stops, start_date: 2026-03-14, end_date: 2026-04-05
+
+6. TARGET TYPOS AUDIT:
+  Target delay_min min: 2.7, median: 18.55, max: 36.5.
+  There are no values orders of magnitude higher (e.g. 200-400), and no isolated 10x cluster with an empty gap.
+  Conclusion: Target typos problem is ABSENT.
+  findings.yaml: present: false, count: null
+
+7. SPELLING VARIANTS AUDIT:
+  Weather categories in train: clear (486), rain (334), fog (208).
+  Weather categories in later: clear (146), rain (82), fog (72).
+  Depot zone categories: East (460), South (343), North (225).
+  All strings are clean, lowercased, and without leading/trailing whitespace or typos.
+  Conclusion: Spelling variants problem is ABSENT.
+  findings.yaml: present: false, column: null, true_levels: null

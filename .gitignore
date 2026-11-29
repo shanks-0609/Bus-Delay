@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artifacts
+*.egg-info/
+build/
+dist/
+
+# Data
+data/raw/train.csv
+data/raw/later.csv
+data/processed/
+
+# MLflow tracking artifacts
+mlruns/
+mlartifacts/
+
+# Note: mlflow.db is deliberately NOT ignored per requirements
+# models/model.joblib is NOT ignored per requirements
+
+# Temporary files and scratch
+scratch/
+extracted_files_2/
+extracted_G025/
+.pytest_cache/

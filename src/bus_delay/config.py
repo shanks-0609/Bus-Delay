@@ -1,5 +1,8 @@
 """
 Configuration loader for the bus_delay package.
+
+Author / Contributor: Shashank Solaiappan (S24CSEU2692)
+Group: G025 | Problem: MP094
 """
 
 from pathlib import Path

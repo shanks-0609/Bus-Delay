@@ -1,5 +1,8 @@
 """
 Script to evaluate data quality and populate reports/findings.yaml.
+
+Author / Contributor: Shashank Solaiappan (S24CSEU2692)
+Group: G025 | Problem: MP094
 """
 
 import yaml

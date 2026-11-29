@@ -16,7 +16,7 @@ The complete production lifecycle is built modularly:
 - **Containerization & Orchestration**: Reproducible Docker images and Kubernetes manifests with probes.
 - **Continuous Monitoring & Retraining**: Population Stability Index (PSI) drift monitoring, subgroup MAE analysis, automated v1/v2 promotion evaluation, and holdout batch prediction.
 
-## 2. Team Members & University Details
+## 2. Team Members & Module Responsibilities
 
 - **Course**: SCSE3040 MLOps Mini Project
 - **Group ID**: G025
@@ -24,12 +24,12 @@ The complete production lifecycle is built modularly:
 - **Faculty**: Amit Soni
 - **Batch**: 68
 
-| Enrolment Number | Name |
-|---|---|
-| S24CSEU2560 | Yudhishthir Garg |
-| S24CSEU2546 | Pranjal Raj |
-| S24CSEU2692 | Shashank Solaiappan |
-| S24CSEU2543 | Brajraj Mahajan |
+| Enrolment Number | Name | Primary Role & Contributions | Owned Modules / Components |
+|---|---|---|---|
+| **S24CSEU2692** | **Shashank Solaiappan** | **Data Engineering, Quality Audits & Pipeline Architecture** | • `src/bus_delay/data_checks.py` (7 Data Issues Auditing)<br>• `src/bus_delay/write_findings.py` (Findings Automation Engine)<br>• `src/bus_delay/config.py` & `params.yaml`<br>• `reports/findings.yaml` (Data Issues Section) |
+| **S24CSEU2546** | **Pranjal Raj** | **Data Version Control (DVC) & Cleaning Pipeline** | • DVC setup & local remote caching (`.dvc/`, `*.dvc`)<br>• `src/bus_delay/cleaning.py` (Data sanitization pipeline)<br>• `data/processed/train_clean.csv` generation |
+| **S24CSEU2560** | **Yudhishthir Garg** | **Model Engineering, Feature Pipeline & MLflow Registry** | • `src/bus_delay/features.py` (Sklearn ColumnTransformer Pipeline)<br>• `src/bus_delay/train.py` (Candidate model training & evaluation)<br>• MLflow experiment tracking & `@champion` registration (`mlflow.db`) |
+| **S24CSEU2543** | **Brajraj Mahajan** | **Quality Assurance, Unit Testing & Stage Documentation** | • `tests/test_data_checks.py` (In-memory verification tests)<br>• `docs/stage_1_summary.md` & `docs/stage_1_evidence.txt`<br>• `PROJECT_PROGRESS.md` & requirements specification |
 
 ## 3. Repository Layout
 

@@ -1,6 +1,9 @@
 """
 Data quality checks for Bhopal City Bus Delay dataset.
 Identifies seven potential data problems and outputs findings in dictionary format.
+
+Author / Contributor: Shashank Solaiappan (S24CSEU2692)
+Group: G025 | Problem: MP094
 """
 
 from typing import Any

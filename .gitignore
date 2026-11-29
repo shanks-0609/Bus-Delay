@@ -20,6 +20,9 @@ PROBLEM.md
 STUDENT_HANDBOOK.md
 GROUP.md
 
+# Handover working directories
+stage_*_handover/
+
 # Data
 data/raw/train.csv
 data/raw/later.csv

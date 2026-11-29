@@ -33,21 +33,21 @@ tracking:
   experiment_name: mp094-bus-delay
   best_run_id: 1e5e96dc9a7f49019ec8e385ede7048f
   registered_model_name: mp094-bus-delay-model
-  champion_version: 1
+  champion_version: 2
 monitoring:
   psi:
-    route_km: null
-    stops: null
-    passengers: null
-    hour: null
-    temp_c: null
-    driver_exp_yr: null
-  most_drifted_feature: null
+    route_km: 0.0131
+    stops: 0.0216
+    passengers: 0.0306
+    hour: 0.0189
+    temp_c: 3.4924
+    driver_exp_yr: 0.0753
+  most_drifted_feature: temp_c
   mae_by_group:
-    North: null
-    South: null
-    East: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    North: 1.9562
+    South: 11.2115
+    East: 1.9177
+  worst_served_group: South
+  mae_v1_on_check: 4.9676
+  mae_v2_on_check: 3.3736
+  decision: promote

@@ -1,0 +1,7 @@
+feature,psi,drift_level
+temp_c,3.4924,large (drifted)
+driver_exp_yr,0.0753,small (stable)
+passengers,0.0306,small (stable)
+stops,0.0216,small (stable)
+hour,0.0189,small (stable)
+route_km,0.0131,small (stable)

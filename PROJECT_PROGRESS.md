@@ -7,7 +7,44 @@
 | **Stage 1** | Repository Setup, DVC, 7 Data Checks, findings.yaml | **COMPLETED** | Verified SHA-256 (`ee525da2...`), DVC tracked, 7 checks audited by code, findings.yaml updated, 7 tests passed. |
 | **Stage 2** | Data Cleaning, Pipeline, MLflow Tracking & Model Registry | **COMPLETED** | 28 duplicates dropped, unit/sentinel/stuck sensor handled. 3 MLflow runs logged, Ridge selected champion (val MAE 1.1107 min), registered v1 with alias `champion`, model.joblib exported, 13 tests passed. |
 | **Stage 3** | FastAPI Service, Dockerfile, CI/CD Workflow & Kubernetes YAML | **NOT STARTED** | Assigned to Pranjal Raj (`S24CSEU2546`). |
-| **Stage 4** | Monitoring (PSI), Retraining, Promotion Decision & Holdout Preds | **NOT STARTED** | Assigned to Yudhishthir Garg (`S24CSEU2560`). |
+| **Stage 4** | Monitoring (PSI), Retraining, Promotion Decision & Holdout Preds | **COMPLETED** | PSI computed for 6 numeric features (temp_c most drifted at 3.4924). Group MAE audited (South worst at 11.21 min). v2 retrained on train+later70 (MAE 3.37 min vs 4.97 min v1, 32.09% improvement), promoted to @champion, 250 holdout predictions generated, findings.yaml finalized, 24 tests passed. |
+
+---
+
+## Stage 4 Details
+- **Owner**: Yudhishthir Garg (`S24CSEU2560`)
+- **Status**: COMPLETED
+- **Completed Tasks**:
+  - `src/bus_delay/monitoring.py`: Implemented 10-bin quantile Population Stability Index (PSI) with epsilon smoothing; computed drift for all 6 numeric columns (`route_km`, `stops`, `passengers`, `hour`, `temp_c`, `driver_exp_yr`).
+  - Identified `temp_c` as `most_drifted_feature` (PSI = 3.4924) due to monsoon seasonal variation.
+  - Audited group MAE on `later.csv` across depot zones (`North`: 1.9562 min, `East`: 1.9177 min, `South`: 11.2115 min); identified `South` as `worst_served_group`.
+  - Saved monitoring tables to `reports/psi.csv` and `reports/mae_by_group.csv`.
+  - `src/bus_delay/retrain.py`: Implemented stable chronological split on `later.csv` (first 70% `later_train` = 210 rows, last 30% `later_check` = 90 rows).
+  - Retrained model v2 on pooled `clean_train + later_train` (1210 records).
+  - Evaluated on `later_check`: `mae_v1_on_check = 4.9676 min`, `mae_v2_on_check = 3.3736 min` (32.09% improvement, exceeding the >= 10% threshold).
+  - Applied promotion rule by code: `decision = promote`; registered v2 in MLflow as Version 2; assigned alias `champion` to Version 2.
+  - Exported champion model (v2) to `models/model.joblib`.
+  - `src/bus_delay/predict_holdout.py`: Generated 250 predictions without target leakage on `data/raw/holdout_features.csv` saved to `predictions/holdout_predictions.csv`.
+  - `src/bus_delay/selfcheck.py`: Automated 12-rubric compliance audit verifying all section A-L deliverables pass.
+  - `src/bus_delay/write_findings.py`: Populated `reports/findings.yaml` with genuine, code-derived monitoring metrics, zero unexpected nulls.
+  - Added unit test suite in `tests/test_monitoring_and_retraining.py` (all 24 tests in repository passing).
+  - Documentation created in `docs/stage_4_summary.md` and `docs/FINAL_VIVA_NOTES.md`.
+- **Files Created/Modified**:
+  - `src/bus_delay/monitoring.py`
+  - `src/bus_delay/retrain.py`
+  - `src/bus_delay/predict_holdout.py`
+  - `src/bus_delay/selfcheck.py`
+  - `src/bus_delay/write_findings.py`
+  - `tests/test_monitoring_and_retraining.py`
+  - `reports/findings.yaml`
+  - `reports/psi.csv`
+  - `reports/mae_by_group.csv`
+  - `predictions/holdout_predictions.csv`
+  - `models/model.joblib`
+  - `mlflow.db`
+  - `docs/stage_4_summary.md`
+  - `docs/FINAL_VIVA_NOTES.md`
+  - `PROJECT_PROGRESS.md`
 
 ---
 
